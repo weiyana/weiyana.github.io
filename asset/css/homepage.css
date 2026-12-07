@@ -294,6 +294,10 @@ main img {
   margin-top: 0.38rem;
 }
 
+#service .dated-list strong {
+  color: var(--accent);
+}
+
 .entry-date {
   margin-inline-end: 0.2em;
   color: var(--accent);
