@@ -120,7 +120,7 @@ section[id] {
 
 .profile {
   display: grid;
-  grid-template-columns: clamp(8.5rem, 16vw, 11.5rem) minmax(0, 1fr);
+  grid-template-columns: clamp(10.2rem, 19.2vw, 13.8rem) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   align-items: start;
   gap: 0.8rem clamp(1.15rem, 3vw, 1.8rem);
@@ -517,7 +517,7 @@ main img {
 
 @media (max-width: 32rem) {
   .profile {
-    grid-template-columns: clamp(5rem, 24vw, 7rem) minmax(0, 1fr);
+    grid-template-columns: clamp(6rem, 28.8vw, 8.4rem) minmax(0, 1fr);
     column-gap: 0.9rem;
   }
 
