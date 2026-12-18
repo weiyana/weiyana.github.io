@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ActionGuide | ICLR 2027</title>
-  <meta name="description" content="ActionGuide-Bench evaluates action-grounded reasoning in multimodal large language models and its impact on closed-loop driving with a frozen motion planner.">
+  <meta name="description" content="We introduce ActionGuide-Bench, a unified evaluation framework for connecting action-grounded reasoning in Multimodal Large Language Models (MLLMs) to closed-loop driving utility.">
   <link rel="canonical" href="https://weiyana.github.io/ActionGuide/">
   <meta property="og:title" content="ActionGuide · ICLR 2027">
   <meta property="og:description" content="Learning Transferable Action-Grounded Reasoning for Closed-Loop Driving">
@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://weiyana.github.io/ActionGuide/assets/bench.png">
   <meta property="og:image:width" content="1890">
   <meta property="og:image:height" content="880">
-  <meta property="og:image:alt" content="Overview of ActionGuide-Bench and its closed-loop guidance protocol.">
+  <meta property="og:image:alt" content="Overview of ActionGuide-Bench.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="ActionGuide: Learning Transferable Action-Grounded Reasoning for Closed-Loop Driving">
   <meta name="citation_author" content="Yana Wei">
@@ -29,161 +29,201 @@
   <meta name="citation_publication_date" content="2027">
   <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=4mnt3eA9ir">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&amp;display=swap">
+  <link rel="stylesheet" href="../Open-Vision-Reasoner/static/css/bulma.min.css">
+  <link rel="stylesheet" href="../Open-Vision-Reasoner/static/css/index.css">
+  <link rel="stylesheet" href="style.css?v=ovr1">
   <script defer src="project.js"></script>
 </head>
 <body id="top">
-  <header>
-    <nav class="wide" aria-label="Project">
-      <a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt="">ActionGuide</a>
-      <div class="links">
-        <a href="#abstract">Abstract</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#citation">Citation</a>
-      </div>
-    </nav>
-  </header>
-
   <main>
-    <div class="intro">
-      <div class="wide">
-        <div class="venue">
-          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26">
-            <g id="laurel" fill="currentColor">
-              <path d="M23 24Q5 21 7 5" fill="none" stroke="currentColor" stroke-width="1.1"/>
-              <path d="M7 8Q5 3 10 0Q11 5 7 8M8 12Q2 11 2 5Q7 7 8 12M10 17Q4 18 1 12Q7 12 10 17M15 21Q9 24 5 19Q11 17 15 21M22 23Q17 28 12 24Q17 21 22 23M8 13Q8 7 14 5Q13 11 8 13M11 18Q9 12 16 10Q15 15 11 18M16 21Q13 16 19 14Q20 18 16 21M22 23Q18 20 23 17Q25 20 22 23"/>
-            </g>
-          </svg>
-          ICLR 2027
-          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 26 26"><use href="#laurel" transform="translate(26 0) scale(-1 1)"/></svg>
-        </div>
-        <h1>Action<span>Guide</span><span class="subtitle">Learning Transferable Action-Grounded Reasoning for Closed-Loop Driving</span></h1>
-        <div class="authors">
-          <a href="../">Yana Wei<sup>1</sup></a>
-          <a href="https://openreview.net/profile?id=~Junzhe_Wu2">Junzhe Wu<sup>2</sup></a>
-          <a href="https://openreview.net/profile?id=~Chankyo_Kim1">Chankyo Kim<sup>2</sup></a>
-          <a href="https://openreview.net/profile?id=~Hang_Liu9">Hang Liu<sup>3</sup></a>
-          <a href="https://openreview.net/profile?id=~Ruta_Joshi1">Ruta Joshi<sup>4</sup></a>
-          <br>
-          <a href="https://openreview.net/profile?id=~Maani_Ghaffari1">Maani Ghaffari<sup>2</sup></a>
-          <a href="https://engineering.jhu.edu/faculty/vishal-patel/">Vishal M. Patel<sup>1</sup></a>
-          <a href="https://rowanmcallister.github.io/">Rowan Thomas McAllister<sup>4</sup></a>
-          <a href="https://zengxianyu.github.io/">Yu Zeng<sup>4</sup></a>
-        </div>
-        <div class="affiliations">
-          <span><sup>1</sup>Johns Hopkins University</span>
-          <span><sup>2</sup>University of Michigan</span>
-          <span><sup>3</sup>UC Berkeley</span>
-          <span><sup>4</sup>Toyota Research Institute</span>
-        </div>
-        <div class="resources">
-          <a class="button primary" href="https://openreview.net/pdf?id=4mnt3eA9ir">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></svg>
-            Paper
-          </a>
-          <a class="button" href="https://openreview.net/forum?id=4mnt3eA9ir">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.5a3.5 3.5 0 0 1-3.5 3.5h-7L4 21v-4.6A3.5 3.5 0 0 1 2.5 13.5v-7A3.5 3.5 0 0 1 6 3h11a3.5 3.5 0 0 1 3.5 3.5zM7 8h9m-9 4h6"/></svg>
-            OpenReview
-          </a>
-          <a class="button" href="#citation">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
-            BibTeX
-          </a>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-2 publication-title" id="title">
+                <img src="assets/mark.svg" alt="" width="84" height="84"> ActionGuide<br>
+                Learning Transferable <span>Action-Grounded</span> Reasoning for <span>Closed-Loop</span> Driving
+              </h1>
+              <b class="conference">ICLR 2027</b>
+
+              <div class="is-size-5 publication-authors authors">
+                <span class="author-block jhu"><a href="../" target="_blank" rel="noopener" aria-label="Yana Wei, Johns Hopkins University">Yana Wei</a>,</span>
+                <span class="author-block michigan"><a href="https://openreview.net/profile?id=~Junzhe_Wu2" target="_blank" rel="noopener" aria-label="Junzhe Wu, University of Michigan">Junzhe Wu</a>,</span>
+                <span class="author-block michigan"><a href="https://openreview.net/profile?id=~Chankyo_Kim1" target="_blank" rel="noopener" aria-label="Chankyo Kim, University of Michigan">Chankyo Kim</a>,</span>
+                <span class="author-block berkeley"><a href="https://openreview.net/profile?id=~Hang_Liu9" target="_blank" rel="noopener" aria-label="Hang Liu, UC Berkeley">Hang Liu</a>,</span>
+                <span class="author-block tri"><a href="https://openreview.net/profile?id=~Ruta_Joshi1" target="_blank" rel="noopener" aria-label="Ruta Joshi, Toyota Research Institute">Ruta Joshi</a>,</span>
+                <br class="is-hidden-mobile">
+                <span class="author-block michigan"><a href="https://openreview.net/profile?id=~Maani_Ghaffari1" target="_blank" rel="noopener" aria-label="Maani Ghaffari, University of Michigan">Maani Ghaffari</a>,</span>
+                <span class="author-block jhu"><a href="https://engineering.jhu.edu/faculty/vishal-patel/" target="_blank" rel="noopener" aria-label="Vishal M. Patel, Johns Hopkins University">Vishal M. Patel</a>,</span>
+                <span class="author-block tri"><a href="https://rowanmcallister.github.io/" target="_blank" rel="noopener" aria-label="Rowan Thomas McAllister, Toyota Research Institute">Rowan Thomas McAllister</a>,</span>
+                <span class="author-block tri"><a href="https://zengxianyu.github.io/" target="_blank" rel="noopener" aria-label="Yu Zeng, Toyota Research Institute">Yu Zeng</a></span>
+              </div>
+              <div class="is-size-5 publication-authors affiliations">
+                <span class="author-block jhu"><span aria-hidden="true">▶</span> Johns Hopkins University</span>
+                <span class="author-block michigan"><span aria-hidden="true">▶</span> University of Michigan</span>
+                <span class="author-block berkeley"><span aria-hidden="true">▶</span> UC Berkeley</span>
+                <span class="author-block tri"><span aria-hidden="true">▶</span> Toyota Research Institute</span>
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links" role="group" aria-label="Project resources">
+                  <div class="link-block">
+                    <a href="https://openreview.net/pdf?id=4mnt3eA9ir" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark" title="Read the paper (PDF)">
+                      <span class="icon" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="assets/resources.svg#paper"/></svg></span>
+                      <span>Paper</span>
+                    </a>
+                    <a href="https://openreview.net/forum?id=4mnt3eA9ir" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="outline"><path d="M20.5 13.5a3.5 3.5 0 0 1-3.5 3.5h-7L4 21v-4.6A3.5 3.5 0 0 1 2.5 13.5v-7A3.5 3.5 0 0 1 6 3h11a3.5 3.5 0 0 1 3.5 3.5zM7 8h9m-9 4h6"/></svg></span>
+                      <span>OpenReview</span>
+                    </a>
+                    <a href="#citation" class="button is-normal is-rounded is-dark">
+                      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="outline"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg></span>
+                      <span>BibTeX</span>
+                    </a>
+                  </div>
+                  <div class="link-block">
+                    <button type="button" class="button is-normal is-rounded is-dark" disabled title="Coming soon">
+                      <span class="icon" aria-hidden="true"><svg viewBox="0 0 496 512"><use href="assets/resources.svg#github"/></svg></span>
+                      <span>GitHub</span>
+                    </button>
+                    <button type="button" class="button is-normal is-rounded is-dark" disabled title="Coming soon">
+                      <span class="icon hugging-face" aria-hidden="true">🤗</span>
+                      <span>Hugging Face</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <figure class="overview wide">
-      <a href="assets/bench.png" aria-label="Enlarge the ActionGuide-Bench overview">
-        <img src="assets/bench.png" alt="ActionGuide-Bench evaluates four reasoning tasks. In closed loop, the model verifies the planner’s proposals and selects a corrective action if no proposal passes." width="1890" height="880" fetchpriority="high">
-      </a>
-      <figcaption><b>Figure 1.</b> ActionGuide-Bench evaluates action-grounded reasoning (top) and its effect on closed-loop driving (bottom).</figcaption>
-    </figure>
+    <section id="abstract" class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>We introduce ActionGuide-Bench, a unified evaluation framework for connecting action-grounded reasoning in Multimodal Large Language Models (MLLMs) to closed-loop driving utility. Moving beyond isolated open-loop judgments, ActionGuide-Bench evaluates leading MLLMs at two complementary levels: an action-grounded evaluation comprising Evidence Grounding, Consequence Prediction, Trajectory Verification, and Corrective Guidance, and a closed-loop evaluation measuring how these capabilities influence planner decisions during execution. ActionGuide-Bench casts the MLLM as an online guide to a frozen base planner, verifying proposed trajectories and providing corrective guidance when the available behaviors are unsuitable, thereby exploiting the utility of MLLM judgments without retraining the underlying motion policy. To strengthen these capabilities, we further curate ActionGuide-Train, which connects decision-critical contexts with alternative ego behaviors, execution outcomes, and corrective actions through rule-based synthesis and planner rollouts. Comprehensive evaluation reveals three findings: (1) <strong>Effective Guidance from MLLMs:</strong> pretrained open-source MLLMs can already improve closed-loop driving as online guides, despite limited action-grounded reasoning; (2) <strong>Transferable Behavior Knowledge:</strong> behavior-level driving knowledge learned from simulation transfers effectively to real-world scenes; and (3) <strong>Capability–Utility Alignment:</strong> stronger and more balanced action-grounded competence is closely associated with better closed-loop utility. Together, these results position action-grounded reasoning as a key interface between multimodal understanding and concrete action control, translating visual-semantic knowledge into effective closed-loop behavior.</p>
+            </div>
+            <figure id="figure-1">
+              <a href="assets/bench.png" aria-label="Enlarge Figure 1">
+                <img src="assets/bench.png" width="1890" height="880" alt="Figure 1" fetchpriority="high">
+              </a>
+              <figcaption>Figure 1: Overview of <b>ActionGuide-Bench</b>. The evaluation framework decomposes the driving system into a base planner and an MLLM guide and evaluates their interaction at two complementary levels. <b>Top</b>: <i>Action-grounded evaluation</i> measures four capabilities, connecting scene evidence and anticipated consequences to trajectory verification and corrective guidance. <b>Bottom</b>: <i>Closed-loop evaluation</i> operationalizes Trajectory Verification and Corrective Guidance within the planner.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <article class="reading">
-      <section id="abstract">
-        <h2>Abstract</h2>
-        <p>We introduce <strong>ActionGuide-Bench</strong> to study how reasoning about proposed actions helps multimodal large language models (MLLMs) guide a driving planner. The benchmark evaluates four capabilities on real-world driving scenes and measures how the same models influence decisions during closed-loop simulation. We keep the motion planner frozen so that we can isolate the effect of changing the guide.</p>
-        <p>We also construct <strong>ActionGuide-Train</strong>, a dataset that pairs alternative actions in the same scene with their outcomes and possible corrections. We find that pretrained MLLMs can improve closed-loop driving, that behavioral knowledge learned in simulation transfers to real-world scenes, and that models with stronger performance across the four tasks tend to provide better closed-loop guidance.</p>
-      </section>
+    <section id="method" class="section hero">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Learning Action-Grounded Driving Guidance</h2>
+            <div class="content has-text-justified">
+              <p>To train MLLMs for action-grounded driving reasoning, we first decompose the behavioral requirements of closed-loop driving into core skills, including handling road geometry, interacting with other vehicles, complying with traffic signs. As illustrated in Figure 2, we construct ActionGuide-Train by instantiating these skills through driving scenarios in CARLA and deriving scene–action–outcome supervision for the four tasks introduced in Section 2.2. The resulting single-answer multiple-choice examples are used for supervised fine-tuning of ActionGuide.</p>
+            </div>
+            <figure id="figure-2">
+              <a href="assets/data-engine.png" aria-label="Enlarge Figure 2">
+                <img src="assets/data-engine.png" width="1790" height="1007" alt="Figure 2" loading="lazy">
+              </a>
+              <figcaption>Figure 2: <b>Overview of our Simulation-based Data Engine.</b> We mine map anchors, construct controlled scenarios, and generate driving behaviors through rule-based synthesis and planner-rollout mining. Structured simulator states provide supervision for the four action-grounded tasks, paired with historical and current visual observations and trajectory overlays.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section id="method">
-        <h2>ActionGuide-Bench</h2>
-        <p>We evaluate four tasks using <strong>2,539 questions from 318 scenes</strong> in nuScenes, the Waymo Open Motion Dataset and Argoverse 2. Each example includes recent front-camera frames and current views from multiple cameras.</p>
-        <ul class="tasks">
-          <li><strong>Evidence Grounding</strong> identifies the scene elements and constraints that matter for a proposed trajectory.</li>
-          <li><strong>Consequence Prediction</strong> predicts what would happen if the vehicle followed that trajectory.</li>
-          <li><strong>Trajectory Verification</strong> determines whether the trajectory is acceptable in the current scene.</li>
-          <li><strong>Corrective Guidance</strong> selects a local maneuver from six motion templates when all proposals are rejected.</li>
-        </ul>
-        <p>In closed loop, the MLLM verifies the trajectories proposed by the base planner. If any pass, the planner uses its own ranking to choose among them. Otherwise, the guide selects a corrective maneuver. The controller executes the first part of the trajectory, and the planner receives updated observations before replanning.</p>
+    <section id="results" class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Experiments</h2>
+            <div class="content has-text-justified">
+              <p>In this section, we evaluate MLLMs on four action-grounded reasoning capabilities and examine whether these capabilities generalize to real-world driving judgments and translate into closed-loop utility in AlpaSim.</p>
+            </div>
+            <figure id="table-1">
+              <figcaption>Table 1: Action-grounded evaluation on the four tasks of ActionGuide-Bench. All values are percentages. <b>Bold</b> indicates the best performance and underlining the second-best. Yes Ratio is diagnostic and has no preferred direction. Direction-balanced accuracy is the unweighted mean of per-direction accuracies for Corrective Guidance. Overall is the unweighted mean of the four task accuracies, using direction-balanced accuracy for Corrective Guidance.</figcaption>
+              <a href="assets/table-1.png" aria-label="Enlarge Table 1">
+                <img src="assets/table-1.png" width="2016" height="1024" alt="Table 1" loading="lazy">
+              </a>
+            </figure>
+            <figure id="table-2">
+              <figcaption>Table 2: Closed-loop performance of MLLM guides in AlpaSim, with DrivoR as the base planner.</figcaption>
+              <a href="assets/table-2.png" aria-label="Enlarge Table 2">
+                <img src="assets/table-2.png" width="2016" height="788" alt="Table 2" loading="lazy">
+              </a>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <h2>ActionGuide-Train</h2>
-        <p>We generate <strong>16,799 training examples across 16 scenario categories</strong> in CARLA. We vary path, speed and interaction timing to construct alternative behaviors, and collect additional trajectories from planner rollouts. Simulator states and execution outcomes provide labels for the four tasks. We fine-tune Cosmos-Reason2-8B on this dataset to obtain <strong>ActionGuide</strong>.</p>
-        <figure>
-          <a href="assets/data-engine.png" aria-label="Enlarge the training data pipeline">
-            <img src="assets/data-engine.png" alt="The CARLA data pipeline identifies road features, builds scenarios, generates alternative behaviors and labels the resulting actions." width="1790" height="1007" loading="lazy">
-          </a>
-          <figcaption><b>Figure 2.</b> We combine rule-based synthesis and planner rollouts to generate training examples with simulator-verified outcomes.</figcaption>
-        </figure>
-      </section>
+    <section id="ablations" class="section hero">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Ablation Studies</h2>
+            <div class="ablation-pair">
+              <figure id="table-3">
+                <figcaption>Table 3: <b>Ablation of Guidance Components.</b> TV and CG are abbreviations for Trajectory Verification and Corrective Guidance.</figcaption>
+                <a href="assets/table-3.png" aria-label="Enlarge Table 3">
+                  <img src="assets/table-3.png" width="1196" height="416" alt="Table 3" loading="lazy">
+                </a>
+              </figure>
+              <figure id="table-4">
+                <figcaption>Table 4: <b>Ablation of Reasoning Supervision.</b> EG, CP, TV and CG are abbreviations for action-grounded tasks.</figcaption>
+                <a href="assets/table-4.png" aria-label="Enlarge Table 4">
+                  <img src="assets/table-4.png" width="736" height="416" alt="Table 4" loading="lazy">
+                </a>
+              </figure>
+            </div>
+            <figure id="table-5">
+              <figcaption>Table 5: <b>Closed-Loop Gains from Action-Grounded Training across Driving Skills.</b> We report offline accuracy, corresponding training coverage, and mean at-fault Scene Score gains relative to the base MLLM. Driving skill groups can overlap.</figcaption>
+              <a href="assets/table-5.png" aria-label="Enlarge Table 5">
+                <img src="assets/table-5.png" width="2232" height="520" alt="Table 5" loading="lazy">
+              </a>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section id="results">
-        <h2>Results</h2>
-        <h3>Action-grounded evaluation</h3>
-        <p>Training in simulation raises overall accuracy on real-world scenes from <strong>41.16% to 53.90%</strong>. Consequence Prediction shows the largest improvement, gaining 23.68 percentage points.</p>
-        <table>
-          <caption>Table 1. ActionGuide-Bench accuracy (%) for the pretrained and fine-tuned models</caption>
-          <thead><tr><th scope="col">Task</th><th scope="col">Cosmos-Reason2-8B</th><th scope="col">ActionGuide</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Evidence grounding</th><td>44.94</td><td>54.57</td></tr>
-            <tr><th scope="row">Consequence prediction</th><td>42.08</td><td>65.76</td></tr>
-            <tr><th scope="row">Trajectory verification</th><td>60.34</td><td>61.01</td></tr>
-            <tr><th scope="row">Corrective guidance</th><td>17.26</td><td>34.25</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">Overall</th><td>41.16</td><td>53.90</td></tr></tfoot>
-        </table>
-        <p class="note">Overall accuracy is the mean of the four task accuracies. Corrective Guidance gives equal weight to each of the six directions.</p>
-        <h3>Closed-loop evaluation</h3>
-        <p>We evaluate each guide with the same frozen DrivoR planner on <strong>131 AlpaSim scenarios</strong>. The at-fault Scene Score increases from 43.66 with DrivoR alone to 47.92 with Cosmos-Reason2-8B and <strong>49.50 with ActionGuide</strong>.</p>
-        <table>
-          <caption>Table 2. Closed-loop results with DrivoR in AlpaSim</caption>
-          <thead>
-            <tr><th scope="col">Guide</th><th scope="col">Scene Score<br>(all) ↑</th><th scope="col">Scene Score<br>(at-fault) ↑</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">No guide</th><td>42.56</td><td>43.66</td></tr>
-            <tr><th scope="row">Cosmos-Reason2-8B</th><td>45.36</td><td>47.92</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">ActionGuide</th><td>48.18</td><td>49.50</td></tr></tfoot>
-        </table>
+    <section id="analysis" class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Analysis</h2>
+            <div class="content has-text-justified">
+              <p>Beyond driving performance, ActionGuide-Bench enables an in-depth analysis of how and where the action-grounded capabilities of MLLMs translate into closed-loop driving utility.</p>
+            </div>
+            <figure id="figure-3">
+              <a href="assets/reasoning.png" aria-label="Enlarge Figure 3">
+                <img src="assets/reasoning.png" width="1979" height="697" alt="Figure 3" loading="lazy">
+              </a>
+              <figcaption>Figure 3: <b>Left:</b> Example of explicit scene reasoning for closed-loop action selection, where the MLLM maps visual evidence to a recommended behavior and planner proposal. <b>Right:</b> Average Scene Score gains from Cosmos-Reason2-8B guidance over DrivoR across scenario categories.</figcaption>
+            </figure>
+            <figure id="figure-4">
+              <a href="assets/transfer.png" aria-label="Enlarge Figure 4">
+                <img src="assets/transfer.png" width="1979" height="628" alt="Figure 4" loading="lazy">
+              </a>
+              <figcaption>Figure 4: <b>Left:</b> Sim-to-real transfer from simulation-only action-grounded supervision across representative driving behaviors. <b>Right:</b> Correlation between action-grounded evaluation performance and closed-loop at-fault-collision scene score across MLLMs.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <h3>Analysis</h3>
-        <p>Across 28 traffic-light and yielding scenarios, prompting the pretrained guide to reason about traffic controls and traversable space improves the at-fault Scene Score from 20.93 with direct trajectory verification to 31.24 with explicit reasoning.</p>
-        <figure>
-          <a href="assets/reasoning.png" aria-label="Enlarge the closed-loop reasoning example and scenario results">
-            <img src="assets/reasoning.png" width="1979" height="697" loading="lazy" alt="The guide recommends stopping at a red light and proceeding at green. The largest average gains occur at signal transitions and unprotected left turns.">
-          </a>
-          <figcaption><b>Figure 3.</b> Explicit reasoning for action selection (left) and average Scene Score gains from Cosmos-Reason2-8B guidance over DrivoR by scenario category (right).</figcaption>
-        </figure>
-        <p>Simulation training improves judgments about unnecessary stops, collision risk and crosswalk interactions. Accuracy declines on geometry-sensitive cases such as wide turns and corner cutting. Across eight MLLMs, overall task accuracy correlates with the closed-loop at-fault Scene Score (Pearson <i>r</i> = 0.861, Spearman <i>ρ</i> = 0.738).</p>
-        <figure>
-          <a href="assets/transfer.png" aria-label="Enlarge the sim-to-real transfer and correlation plots">
-            <img src="assets/transfer.png" width="1979" height="628" loading="lazy" alt="Accuracy before and after simulation training across nine driving behaviors, and the relationship between overall accuracy and closed-loop Scene Score.">
-          </a>
-          <figcaption><b>Figure 4.</b> Sim-to-real transfer by driving behavior (left) and the relationship between action-grounded accuracy and closed-loop performance (right).</figcaption>
-        </figure>
-      </section>
-
-      <section id="citation">
+    <section class="section" id="citation">
+      <div class="container is-max-desktop content">
         <div class="citation-heading">
-          <h2>BibTeX</h2>
-          <button class="button" id="copy" hidden>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>
-            <span aria-live="polite">Copy</span>
-          </button>
+          <h2 class="title">BibTeX</h2>
+          <button class="button is-small is-rounded" type="button" id="copy" hidden><span aria-live="polite">Copy</span></button>
         </div>
         <pre><code>@inproceedings{wei2027actionguide,
   title     = {{ActionGuide}: Learning Transferable Action-Grounded Reasoning for Closed-Loop Driving},
@@ -192,12 +232,9 @@
   year      = {2027},
   url       = {https://openreview.net/forum?id=4mnt3eA9ir}
 }</code></pre>
-      </section>
-    </article>
+        <p class="is-size-7">Figures and tables from <a href="https://openreview.net/forum?id=4mnt3eA9ir">Wei et al., ICLR 2027</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </section>
   </main>
-  <footer class="reading">
-    <span>Figures from <a href="https://openreview.net/forum?id=4mnt3eA9ir">Wei et al., ICLR 2027</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
 </body>
 </html>
