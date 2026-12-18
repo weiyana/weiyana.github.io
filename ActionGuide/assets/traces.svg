@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 395" fill="none">
+  <defs>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#c9dcfa"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset=".58" stop-color="white" stop-opacity=".82"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mask"><path fill="url(#fade)" d="M0 0h440v395H0z"/></mask>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5">
+      <circle cx="4.5" cy="4.5" r="3.7" fill="#80a9f8" stroke="white" stroke-width="1.4"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8" refX="4" refY="4">
+      <circle cx="4" cy="4" r="3.3" fill="#6cc7c4" stroke="white" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <g mask="url(#mask)">
+    <rect width="440" height="395" fill="url(#dots)" opacity=".65"/>
+    <g stroke="#b1cdfa" stroke-width="1.4">
+      <path d="M-20 335 C120 330 148 163 226 123 S375 81 459 84"/>
+      <path d="M-20 358 C131 355 188 235 246 198 S366 156 458 165"/>
+      <path d="M-20 352 C122 348 155 178 235 149 S382 128 461 102" stroke-dasharray="5 7"/>
+      <path d="M-20 364 C135 358 181 288 258 265 S366 247 470 188" stroke-dasharray="5 7"/>
+      <path d="M-20 346 Q17 342 54 323 T123 264 T179 197 T241 151 T323 119 T418 107"
+            stroke="#80a9f8" stroke-width="1.9" marker-mid="url(#blue)"/>
+      <path d="M-20 363 Q23 362 64 351 T147 315 T222 262 T301 209 T390 175"
+            stroke="#7bc9c4" stroke-width="1.7" marker-mid="url(#green)"/>
+    </g>
+  </g>
+</svg>
